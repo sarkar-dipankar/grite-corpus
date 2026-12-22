@@ -1,5 +1,7 @@
 # grite-corpus
 
+[![License](https://img.shields.io/github/license/sarkar-dipankar/grite-corpus)](LICENSE)
+
 The coordination-log dataset and pre-registered mining toolkit behind
 **"Before the Pull Request: Mining Multi-Agent Coordination"**
 ([arXiv:2606.19616](https://arxiv.org/abs/2606.19616)).
@@ -41,6 +43,15 @@ python mine/run.py --log data/coordination-log.csv --out figures
 - Paper: [arXiv:2606.19616](https://arxiv.org/abs/2606.19616)
 - Tool: [github.com/neul-labs/grite](https://github.com/neul-labs/grite)
 - Live demo (runs the real grite): [huggingface.co/spaces/neullabs/grite](https://huggingface.co/spaces/neullabs/grite)
+
+## Releasing
+
+To cut a release:
+
+1. Move the entries under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) into a new `## [X.Y.Z] - YYYY-MM-DD` section and add its compare link.
+2. Tag that commit `vX.Y.Z` and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow then creates the GitHub Release with that CHANGELOG section as its notes. It fails if the section is missing.
 
 ## License
 
