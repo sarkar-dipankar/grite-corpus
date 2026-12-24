@@ -28,6 +28,7 @@ DETECTORS = [
     ("Redundant rediscovery", redundant_rediscovery, False),
     ("Lock starvation", lock_starvation, True),
 ]
+REQUIRED_COLUMNS = {"run_id", "actor", "kind", "lock_outcome", "conflict", "duplicate"}
 ARMS = ["no-coord", "locks-only", "locks-plus-state"]
 ARM_LABEL = {
     "no-coord": "No coordination",
@@ -38,7 +39,11 @@ ARM_LABEL = {
 
 def load(log_path: Path):
     with open(log_path, newline="") as f:
-        return list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        missing = REQUIRED_COLUMNS.difference(reader.fieldnames or ())
+        if missing:
+            raise ValueError(f"{log_path} is missing required columns: {', '.join(sorted(missing))}")
+        return list(reader)
 
 
 def run_detectors(rows):
@@ -102,7 +107,10 @@ def main():
     if not args.log.exists():
         sys.exit(f"[mine] coordination log not found: {args.log}\n"
                  f"        run ../grite/scripts/run_experiments.sh first.")
-    rows = load(args.log)
+    try:
+        rows = load(args.log)
+    except ValueError as exc:
+        ap.exit(2, f"[mine] {exc}\n       see data/SCHEMA.md\n")
     results = run_detectors(rows)
     for name, counts in results.items():
         print(f"[mine] {name}: " + ", ".join(f"{a}={counts.get(a, 0)}" for a in ARMS))

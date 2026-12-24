@@ -1,10 +1,32 @@
 # Coordination-log dataset schema
 
+## T1 showcase CSV
+
+The shipped `coordination-log.csv` contains synthetic events. Its first row
+names the following columns in order:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `run_id` | string | Experiment arm: `no-coord`, `locks-only` or `locks-plus-state`. |
+| `seq` | integer | Event sequence within the arm, starting at 1. |
+| `actor` | string | Simulated agent identifier. Keep leading zeros such as `0e`. |
+| `ts` | integer | Simulation time. Multiple events can share a timestamp. |
+| `issue` | integer | Simulated task identifier. |
+| `kind` | enum | `select` picks a task, `lock` records a lock operation, `issue_updated` edits a task and `state_changed` records a state transition. |
+| `lock_outcome` | enum | `acquired`, `released`, `denied` or the literal `none` where no lock outcome applies. The full export below uses null for an absent outcome. |
+| `conflict` | 0 or 1 | A 1 on an `issue_updated` event flags a conflicting write by another actor. |
+| `duplicate` | 0 or 1 | A 1 on a `state_changed` event flags completion of a task another agent had already completed. |
+
+`mine/run.py` requires `run_id`, `actor`, `kind`, `lock_outcome`, `conflict` and
+`duplicate`. A full export without these fields cannot be used directly.
+
+## Full coordination log
+
 The canonical export format produced by `grite export --format coordination-log` (see
 `../grite`). One row per coordination event, tidy/long form (CSV or JSONL), suitable for
-pandas/notebook analysis. The mining detectors in `../mine/` operate on this schema.
+pandas/notebook analysis. See the T1 section above for the miner's input requirements.
 
-## Columns
+### Columns
 
 | Column | Type | Description |
 |---|---|---|
