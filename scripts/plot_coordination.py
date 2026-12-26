@@ -30,7 +30,11 @@ def load(raw_dir: Path):
 
 
 def aggregate(rows):
-    """-> agg[arm][n] = {metric: (mean, ci95)} over seeds."""
+    """Return (mean, CI half-width) by arm, agent count and metric over seeds.
+
+    Use 1.96 times the sample standard error for a normal approximation
+    to the 95% interval. A single seed gets no error bar.
+    """
     buckets = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for r in rows:
         arm, n = r["arm"], int(r["n_agents"])
@@ -42,7 +46,7 @@ def aggregate(rows):
     def stat(xs):
         m = statistics.fmean(xs)
         if len(xs) > 1:
-            sd = statistics.pstdev(xs)
+            sd = statistics.stdev(xs)
             ci = 1.96 * sd / (len(xs) ** 0.5)
         else:
             ci = 0.0
