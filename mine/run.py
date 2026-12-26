@@ -105,8 +105,8 @@ def main():
     ap.add_argument("--out", default=Path("figures"), type=Path)
     args = ap.parse_args()
     if not args.log.exists():
-        sys.exit(f"[mine] coordination log not found: {args.log}\n"
-                 f"        run ../grite/scripts/run_experiments.sh first.")
+        sys.exit(f"[mine] coordination log not found: {args.log}. "
+                 "Use the committed data/coordination-log.csv or pass --log PATH.")
     try:
         rows = load(args.log)
     except ValueError as exc:

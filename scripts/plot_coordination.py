@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the C1 coordination figures/tables from raw experiment CSVs.
 
-Consumes the output of ../grite/scripts/run_experiments.sh (coordination.csv) and writes
+Consumes the output of make raw GRITE=/path/to/grite (coordination.csv) and writes
 PDFs into ../figures plus a LaTeX-ready summary table. Pure stdlib + matplotlib; no seaborn.
 
 Usage:
@@ -138,7 +138,10 @@ def main():
     ap.add_argument("--raw", default="_raw", type=Path)
     ap.add_argument("--out", default=Path("../figures"), type=Path)
     args = ap.parse_args()
-    rows = load(args.raw)
+    try:
+        rows = load(args.raw)
+    except FileNotFoundError as exc:
+        ap.exit(1, f"Missing {exc.filename}: run make raw GRITE=/path/to/grite from scripts/\n")
     agg = aggregate(rows)
     plot(agg, args.out)
     write_table(agg, args.out)
