@@ -38,6 +38,22 @@ detectors are **identical** across T1 and T2 and are **pre-registered** here
 python mine/run.py --log data/coordination-log.csv --out figures
 ```
 
+### DuckDB event counts (synthetic T1 only)
+
+To check event counts by experiment arm before running the Python pipeline,
+use the [DuckDB SQL example](examples/README.md). From the repository root,
+the offline DuckDB CLI command is:
+
+```bash
+duckdb -batch -bail -init /dev/null < examples/duckdb_coordination_log.sql
+```
+
+On the current synthetic T1 file it reports 1,088 events for `locks-only`,
+72 for `locks-plus-state`, and 240 for `no-coord`. These are event counts,
+not conflict rates. The [example guide](examples/README.md) shows the full
+expected output, the `0e` actor string check, and the missing `run_id`
+failure check.
+
 ## Links
 
 - Paper: [arXiv:2606.19616](https://arxiv.org/abs/2606.19616)
