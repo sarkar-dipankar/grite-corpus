@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Coordination figure CIs use the sample standard deviation (#5).
 - `mine/run.py` reports missing CSV columns instead of crashing with KeyError (#4).
 
 ### Added
