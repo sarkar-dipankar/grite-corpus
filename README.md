@@ -38,6 +38,12 @@ detectors are **identical** across T1 and T2 and are **pre-registered** here
 python mine/run.py --log data/coordination-log.csv --out figures
 ```
 
+## Tests
+
+From the repository root, run `python -m pytest -q` with pytest installed.
+The tests use small hand-written event sequences and the bundled synthetic
+CSV. They do not require a network connection or Matplotlib.
+
 ## Links
 
 - Paper: [arXiv:2606.19616](https://arxiv.org/abs/2606.19616)
