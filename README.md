@@ -19,7 +19,7 @@ coordination log, plus the failure-mode detectors that mine it.
 | `data/coordination-log.csv` | The coordination-log dataset, tidy one-row-per-event |
 | `data/SCHEMA.md` | Canonical schema (the `grite export --format coordination-log` format) |
 | `data/DATASHEET.md` | Datasheet (Gebru et al., *Datasheets for Datasets*) |
-| `mine/` | Pre-registered failure-mode detectors (lock starvation, redundant rediscovery, conflicting edits, …) + an AIDev-style PR-contrast loader |
+| `mine/` | [Three implemented detectors](mine/README.md) for lock starvation, redundant rediscovery and conflicting edits. The PR-contrast loader is planned. |
 | `scripts/` | Analysis + figure regeneration |
 | `MANIFEST.toml` | Reproducibility pin: grite commit + seeds + dataset version |
 
